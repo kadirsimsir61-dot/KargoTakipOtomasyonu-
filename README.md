@@ -3,7 +3,7 @@
 MSSQL + C# WinForms (.NET Framework 4.8) ile geliştirilmiş, tek ekranlı ve sunuma hazır bir kargo/teslimat takip uygulaması.
 
 ## Özellikler
-- **Tek ekran**: Sol menü, 4 KPI kartı, işlem formu, JOIN'li kargo listesi ve altta SP/Log durum şeridi.
+- **Tek ekran**: Sol menü, 6 KPI kartı, işlem formu, arama/filtre çubuğu, JOIN'li kargo listesi ve altta SP/Log durum şeridi.
 - **Tema**: Koyu lacivert / turuncu kurumsal görünüm.
 - **Veritabanı**: `KargoTakipDB` (3NF, PK/FK, UNIQUE, CHECK, index).
 - **Güvenlik/Mimari**: C# tarafında inline SQL yok; tüm işlemler `Stored Procedure` üzerinden (`CommandType.StoredProcedure`). Bağlantı dizesi sadece `App.config` içindeki `KargoDB` alanında.
@@ -31,6 +31,15 @@ MSSQL + C# WinForms (.NET Framework 4.8) ile geliştirilmiş, tek ekranlı ve su
   - Durum hücresi koşullu renklendirildi: Teslim Edildi = yeşil, Dağıtımda = turuncu, Yolda = açık mavi, Şubede = sarı, Hazırlanıyor = gri.
   - KPI kartları 6'ya çıkarıldı: Aktif Şube Sayısı, Durum Sayısı, **Toplam Kargo Sayısı**, **Toplam Ciro (₺)**, Ortalama Ücret, Son Güncelleme.
   - `HataMesaji` metodu 50002 (Desi) trigger hatası için kullanıcı dostu Türkçe mesajla güncellendi.
+  - UI yerleşim/taşma (clipping/overflow) hataları giderildi: başlık, KPI, işlem ve filtre panelleri ile grid sütun hizalaması düzenlendi.
+
+## Ekran Görüntüleri
+
+![Ana ekran - Kargo listesi, filtreler ve KPI kartları](docs/01-ana-ekran.png)
+
+![Şehir Raporu - vw_SehirOzetRaporu / sp_SehirRaporu](docs/02-sehir-raporu.png)
+
+![SP / Log Özeti - trg_Kargolar_Kontrol kayıtları](docs/03-log-ozeti.png)
 
 ## Proje Yapısı
 ```
@@ -45,6 +54,10 @@ KargoTakip/
 ├─ KargoTakip.csproj
 ├─ Kurulum.cmd
 ├─ README.md
+├─ docs/
+│  ├─ 01-ana-ekran.png
+│  ├─ 02-sehir-raporu.png
+│  └─ 03-log-ozeti.png
 ├─ Properties/
 │  └─ AssemblyInfo.cs
 └─ Database/
