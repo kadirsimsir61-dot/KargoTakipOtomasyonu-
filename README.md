@@ -35,11 +35,11 @@ MSSQL + C# WinForms (.NET Framework 4.8) ile geliştirilmiş, tek ekranlı ve su
 
 ## Ekran Görüntüleri
 
-![Ana ekran - Kargo listesi, filtreler ve KPI kartları](docs/01-ana-ekran.png)
+![Kargo listesi - filtreler, Desi/Öncelik ve 6 KPI kartı](docs/ekran-01-kargo-listesi.png)
 
-![Şehir Raporu - vw_SehirOzetRaporu / sp_SehirRaporu](docs/02-sehir-raporu.png)
+![Şehir Raporu - vw_SehirOzetRaporu / sp_SehirRaporu](docs/ekran-02-sehir-raporu.png)
 
-![SP / Log Özeti - trg_Kargolar_Kontrol kayıtları](docs/03-log-ozeti.png)
+![SP / Log Özeti - trg_Kargolar_Kontrol kayıtları](docs/ekran-03-log-ozeti.png)
 
 ## Proje Yapısı
 ```
@@ -55,9 +55,9 @@ KargoTakip/
 ├─ Kurulum.cmd
 ├─ README.md
 ├─ docs/
-│  ├─ 01-ana-ekran.png
-│  ├─ 02-sehir-raporu.png
-│  └─ 03-log-ozeti.png
+│  ├─ ekran-01-kargo-listesi.png
+│  ├─ ekran-02-sehir-raporu.png
+│  └─ ekran-03-log-ozeti.png
 ├─ Properties/
 │  └─ AssemblyInfo.cs
 └─ Database/
