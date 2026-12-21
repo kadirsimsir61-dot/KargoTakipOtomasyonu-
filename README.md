@@ -33,14 +33,6 @@ MSSQL + C# WinForms (.NET Framework 4.8) ile geliştirilmiş, tek ekranlı ve su
   - `HataMesaji` metodu 50002 (Desi) trigger hatası için kullanıcı dostu Türkçe mesajla güncellendi.
   - UI yerleşim/taşma (clipping/overflow) hataları giderildi: başlık, KPI, işlem ve filtre panelleri ile grid sütun hizalaması düzenlendi.
 
-## Ekran Görüntüleri
-
-![Kargo listesi - filtreler, Desi/Öncelik ve 6 KPI kartı](docs/ekran-01-kargo-listesi.png)
-
-![Şehir Raporu - vw_SehirOzetRaporu / sp_SehirRaporu](docs/ekran-02-sehir-raporu.png)
-
-![SP / Log Özeti - trg_Kargolar_Kontrol kayıtları](docs/ekran-03-log-ozeti.png)
-
 ## Proje Yapısı
 ```
 KargoTakip/
@@ -54,10 +46,6 @@ KargoTakip/
 ├─ KargoTakip.csproj
 ├─ Kurulum.cmd
 ├─ README.md
-├─ docs/
-│  ├─ ekran-01-kargo-listesi.png
-│  ├─ ekran-02-sehir-raporu.png
-│  └─ ekran-03-log-ozeti.png
 ├─ Properties/
 │  └─ AssemblyInfo.cs
 └─ Database/
