@@ -33,6 +33,14 @@ MSSQL + C# WinForms (.NET Framework 4.8) ile geliştirilmiş, tek ekranlı ve su
   - `HataMesaji` metodu 50002 (Desi) trigger hatası için kullanıcı dostu Türkçe mesajla güncellendi.
   - UI yerleşim/taşma (clipping/overflow) hataları giderildi: başlık, KPI, işlem ve filtre panelleri ile grid sütun hizalaması düzenlendi.
 
+## Ekran Görüntüleri
+
+![Kargo Takip Otomasyonu görsel 1](docs/gorsel-1.png)
+
+![Kargo Takip Otomasyonu görsel 2](docs/gorsel-2.png)
+
+![Kargo Takip Otomasyonu görsel 3](docs/gorsel-3.png)
+
 ## Proje Yapısı
 ```
 KargoTakip/
@@ -46,6 +54,10 @@ KargoTakip/
 ├─ KargoTakip.csproj
 ├─ Kurulum.cmd
 ├─ README.md
+├─ docs/
+│  ├─ gorsel-1.png
+│  ├─ gorsel-2.png
+│  └─ gorsel-3.png
 ├─ Properties/
 │  └─ AssemblyInfo.cs
 └─ Database/
