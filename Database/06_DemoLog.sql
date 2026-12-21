@@ -1,7 +1,7 @@
 ﻿USE KargoTakipDB;
 GO
 
-/* Demo: trigger log üretimi için örnek güncelleme ve geçersiz ücret denemesi (yorumlu) */
+/* Demo: v2.0 trigger log üretimi için örnek güncelleme (Desi/Öncelik de güncellenir) */
 DECLARE @HedefKargoId INT = (SELECT TOP 1 KargoId FROM dbo.Kargolar ORDER BY KargoId);
 
 IF @HedefKargoId IS NOT NULL
@@ -11,11 +11,14 @@ BEGIN
     UPDATE dbo.Kargolar
     SET DurumId = @DurumYolda,
         Ucret = Ucret + 10,
+        Desi = Desi + 0.25,
+        Oncelik = N'Ekspres',
         GuncellemeTarihi = SYSDATETIME()
     WHERE KargoId = @HedefKargoId;
 END
 GO
 
--- Geçersiz ücret denemesi (trigger THROW 50001 üretir). Demo için yorumu kaldırın:
+-- Geçersiz ücret denemesi (THROW 50001) ve geçersiz desi denemesi (THROW 50002) demo için yorumludur:
 -- UPDATE dbo.Kargolar SET Ucret = -5 WHERE KargoId = 1;
+-- UPDATE dbo.Kargolar SET Desi = 0 WHERE KargoId = 1;
 -- GO

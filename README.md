@@ -10,6 +10,28 @@ MSSQL + C# WinForms (.NET Framework 4.8) ile geliştirilmiş, tek ekranlı ve su
 - **İş kuralları**: `trg_Kargolar_Kontrol` trigger'ı ücret `<= 0` olduğunda `THROW 50001` ile işlemi geri alır; ücret/durum güncellemelerinde `KargoLog` tablosuna kayıt yazar.
 - **Kullanıcı deneyimi**: Şehir filtresi şubeleri ve listeyi günceller, grid satır seçimi formu doldurur, seçimsiz güncelleme/silme uyarısı, silme onayı ve `try/catch` ile kullanıcı dostu hata mesajları.
 
+## v2.0 Güncellemeleri
+
+- **Veritabanı**
+  - `Kargolar` tablosuna `Desi` (`DECIMAL(6,2)`, varsayılan `1.00`, `CHECK Desi > 0`) ve `Oncelik` (`NVARCHAR(20)`, varsayılan `N'Standart'`, izinli değerler: `Standart`, `Ekspres`, `Kırılabilir`) alanları eklendi.
+  - Yeni view: `dbo.vw_SehirOzetRaporu` — şehir bazında `ToplamKargo`, `TeslimEdilen`, `ToplamCiro`, `OrtalamaUcret` hesaplar.
+  - Trigger `trg_Kargolar_Kontrol` artık `AFTER INSERT, UPDATE, DELETE`: `Ucret <= 0` için `THROW 50001`, `Desi <= 0` için `THROW 50002`; `DELETE` işleminde silinen kargonun son durum/ücreti `Islem = N'Silme'` olarak loglanır.
+  - `sp_KargoListele` artık `@Sehir`, `@DurumId`, `@Arama` parametrelerini destekler ve `Desi`, `Oncelik` sütunlarını döndürür.
+  - `sp_KargoEkle` / `sp_KargoGuncelle` `@Desi`, `@Oncelik` parametrelerini alır.
+  - Yeni SP: `sp_SehirRaporu` (view üzerinden şehir özeti).
+  - `sp_DashboardOzet` artık `ToplamKargoSayisi` ve `ToplamCiro` döndürür.
+  - Seed verileri Desi/Öncelik alanlarıyla güncellendi; `IX_Kargolar_Oncelik` indexi eklendi.
+  - **Mimari korundu:** C# tarafında inline SQL yok, tüm çağrılar `CommandType.StoredProcedure`, bağlantı dizesi yalnızca `App.config` > `KargoDB`.
+
+- **Arayüz (tek ekran, koyu lacivert/turuncu tema korundu)**
+  - Sol menüye **Şehir Raporu** sekmesi eklendi (`sp_SehirRaporu` sonucunu grid'de gösterir).
+  - Üst form alanına **Desi** ve **Öncelik** girdileri eklendi; grid satır seçiminde bu alanlar da doldurulur.
+  - Grid üstüne canlı arama/filtre çubuğu eklendi: Takip No / Alıcı Adı arama, Durum filtresi (Tümü + durumlar), Ara, Filtreleri Sıfırla.
+  - **CSV Dışa Aktar** eklendi: açık tablo (Kargolar / Loglar / Şehir Raporu) `SaveFileDialog` ile UTF-8 CSV olarak kaydedilir.
+  - Durum hücresi koşullu renklendirildi: Teslim Edildi = yeşil, Dağıtımda = turuncu, Yolda = açık mavi, Şubede = sarı, Hazırlanıyor = gri.
+  - KPI kartları 6'ya çıkarıldı: Aktif Şube Sayısı, Durum Sayısı, **Toplam Kargo Sayısı**, **Toplam Ciro (₺)**, Ortalama Ücret, Son Güncelleme.
+  - `HataMesaji` metodu 50002 (Desi) trigger hatası için kullanıcı dostu Türkçe mesajla güncellendi.
+
 ## Proje Yapısı
 ```
 KargoTakip/

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Data;
 using System.Globalization;
 using System.Windows.Forms;
 
@@ -12,62 +11,71 @@ namespace KargoTakip
             if (cmbSube.SelectedValue == null)
             {
                 MessageBox.Show("Lütfen bir şube seçin.", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                cmbSube.Focus();
-                return false;
+                cmbSube.Focus(); return false;
             }
             if (cmbDurum.SelectedValue == null)
             {
                 MessageBox.Show("Lütfen bir durum seçin.", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                cmbDurum.Focus();
-                return false;
+                cmbDurum.Focus(); return false;
             }
             if (string.IsNullOrWhiteSpace(txtAlici.Text))
             {
                 MessageBox.Show("Alıcı adı boş olamaz.", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtAlici.Focus();
-                return false;
+                txtAlici.Focus(); return false;
             }
 
             decimal ucret;
             if (!decimal.TryParse(txtUcret.Text.Trim(), NumberStyles.Number, CultureInfo.GetCultureInfo("tr-TR"), out ucret) &&
                 !decimal.TryParse(txtUcret.Text.Trim(), NumberStyles.Number, CultureInfo.InvariantCulture, out ucret))
             {
-                MessageBox.Show("Ücret geçerli bir sayı olmalıdır. Örn: 125,50", "Doğrulama",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtUcret.Focus();
-                return false;
+                MessageBox.Show("Ücret geçerli bir sayı olmalıdır. Örn: 125,50", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUcret.Focus(); return false;
             }
             if (ucret <= 0)
             {
-                MessageBox.Show("Ücret 0'dan büyük olmalıdır.", "Doğrulama",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                txtUcret.Focus();
-                return false;
+                MessageBox.Show("Ücret 0'dan büyük olmalıdır.", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtUcret.Focus(); return false;
+            }
+
+            decimal desi;
+            if (!decimal.TryParse(txtDesi.Text.Trim(), NumberStyles.Number, CultureInfo.GetCultureInfo("tr-TR"), out desi) &&
+                !decimal.TryParse(txtDesi.Text.Trim(), NumberStyles.Number, CultureInfo.InvariantCulture, out desi))
+            {
+                MessageBox.Show("Desi geçerli bir sayı olmalıdır. Örn: 1,50", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDesi.Focus(); return false;
+            }
+            if (desi <= 0)
+            {
+                MessageBox.Show("Desi 0'dan büyük olmalıdır.", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtDesi.Focus(); return false;
+            }
+
+            if (cmbOncelik.SelectedItem == null)
+            {
+                MessageBox.Show("Lütfen bir öncelik seçin.", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cmbOncelik.Focus(); return false;
             }
 
             if (guncelleme && !_seciliKargoId.HasValue)
             {
-                MessageBox.Show("Güncelleme için listeden bir kayıt seçin.", "Doğrulama",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Güncelleme için listeden bir kayıt seçin.", "Doğrulama", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
-
             return true;
         }
 
         private decimal UcretOku()
         {
             decimal ucret;
-            if (decimal.TryParse(txtUcret.Text.Trim(), NumberStyles.Number, CultureInfo.GetCultureInfo("tr-TR"), out ucret))
-                return ucret;
+            if (decimal.TryParse(txtUcret.Text.Trim(), NumberStyles.Number, CultureInfo.GetCultureInfo("tr-TR"), out ucret)) return ucret;
             return decimal.Parse(txtUcret.Text.Trim(), NumberStyles.Number, CultureInfo.InvariantCulture);
         }
 
-        private string AktifSehirFiltresi()
+        private decimal DesiOku()
         {
-            if (cmbSehir.SelectedValue == null) return null;
-            string sehir = cmbSehir.SelectedValue.ToString();
-            return sehir == "Tümü" ? null : sehir;
+            decimal desi;
+            if (decimal.TryParse(txtDesi.Text.Trim(), NumberStyles.Number, CultureInfo.GetCultureInfo("tr-TR"), out desi)) return desi;
+            return decimal.Parse(txtDesi.Text.Trim(), NumberStyles.Number, CultureInfo.InvariantCulture);
         }
 
         private void FormuTemizle()
@@ -75,6 +83,8 @@ namespace KargoTakip
             _seciliKargoId = null;
             txtAlici.Clear();
             txtUcret.Clear();
+            txtDesi.Text = "1,00";
+            if (cmbOncelik.Items.Count > 0) cmbOncelik.SelectedIndex = 0;
             if (cmbDurum.Items.Count > 0) cmbDurum.SelectedIndex = 0;
             if (cmbSube.Items.Count > 0) cmbSube.SelectedIndex = 0;
             lblSeciliBilgi.Text = "Seçili Kargo: yok";
@@ -89,8 +99,7 @@ namespace KargoTakip
                 {
                     row.Selected = true;
                     gridKargolar.CurrentCell = row.Cells[GetFirstVisibleColumnIndex()];
-                    if (row.Index >= 0)
-                        gridKargolar.FirstDisplayedScrollingRowIndex = row.Index;
+                    if (row.Index >= 0) gridKargolar.FirstDisplayedScrollingRowIndex = row.Index;
                     return;
                 }
             }
@@ -99,9 +108,7 @@ namespace KargoTakip
         private int GetFirstVisibleColumnIndex()
         {
             foreach (DataGridViewColumn col in gridKargolar.Columns)
-            {
                 if (col.Visible) return col.Index;
-            }
             return 0;
         }
 
@@ -114,7 +121,6 @@ namespace KargoTakip
 
         private string TakipNoUret()
         {
-            // Basit ve benzersiz takip no: KT-YYYYMMDD-HHmmss-fff
             return "KT-" + DateTime.Now.ToString("yyyyMMdd-HHmmss-fff");
         }
 
@@ -128,15 +134,15 @@ namespace KargoTakip
         {
             if (ex == null) return "Bilinmeyen hata.";
 
-            // SQL hata numarasına göre kullanıcı dostu mesajlar
             var sqlEx = ex as System.Data.SqlClient.SqlException;
             if (sqlEx != null)
             {
-                // 50001 trigger THROW
                 foreach (System.Data.SqlClient.SqlError err in sqlEx.Errors)
                 {
                     if (err.Number == 50001)
                         return "Ücret 0 veya negatif olamaz. İşlem geri alındı. (Trigger: trg_Kargolar_Kontrol)";
+                    if (err.Number == 50002)
+                        return "Desi 0 veya negatif olamaz. Lütfen geçerli bir desi girin. (Trigger: trg_Kargolar_Kontrol)";
                     if (err.Number == 2627 || err.Number == 2601)
                         return "Bu takip numarası zaten mevcut. Lütfen farklı bir kayıt deneyin. (UNIQUE ihlali)";
                     if (err.Number == 547)
@@ -156,6 +162,7 @@ namespace KargoTakip
         {
             Tema.MenuButtonAyarla(btnMenuKargo, aktif == btnMenuKargo);
             Tema.MenuButtonAyarla(btnMenuLog, aktif == btnMenuLog);
+            Tema.MenuButtonAyarla(btnMenuRapor, aktif == btnMenuRapor);
             Tema.MenuButtonAyarla(btnMenuYenile, aktif == btnMenuYenile);
         }
     }

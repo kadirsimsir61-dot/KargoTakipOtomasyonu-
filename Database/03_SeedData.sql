@@ -35,17 +35,18 @@ DECLARE @IzmBornova INT = (SELECT SubeId FROM dbo.Subeler WHERE SubeAdi = N'Born
 DECLARE @BurNilufer INT = (SELECT SubeId FROM dbo.Subeler WHERE SubeAdi = N'Nilüfer Şube' AND Sehir = N'Bursa');
 DECLARE @AntMuratpasa INT = (SELECT SubeId FROM dbo.Subeler WHERE SubeAdi = N'Muratpaşa Şube' AND Sehir = N'Antalya');
 
-INSERT INTO dbo.Kargolar (TakipNo, SubeId, DurumId, AliciAd, Ucret, GuncellemeTarihi) VALUES
-(N'KT-2026-0001', @IstMerkez,   @Teslim,      N'Ayşe Yılmaz',     145.00, DATEADD(HOUR, -48, SYSDATETIME())),
-(N'KT-2026-0002', @IstMerkez,   @Yolda,       N'Mehmet Demir',     89.50, DATEADD(HOUR, -12, SYSDATETIME())),
-(N'KT-2026-0003', @IstKadikoy,  @Dagitimda,   N'Elif Kaya',       120.00, DATEADD(HOUR, -3,  SYSDATETIME())),
-(N'KT-2026-0004', @IstKadikoy,  @Hazirlaniyor,N'Can Arslan',       65.00, DATEADD(HOUR, -1,  SYSDATETIME())),
-(N'KT-2026-0005', @AnkCankaya,  @Subede,      N'Zeynep Çelik',    210.75, DATEADD(HOUR, -6,  SYSDATETIME())),
-(N'KT-2026-0006', @AnkCankaya,  @Teslim,      N'Burak Şahin',      55.00, DATEADD(HOUR, -72, SYSDATETIME())),
-(N'KT-2026-0007', @AnkKecioren, @Yolda,       N'Deniz Aydın',     175.25, DATEADD(HOUR, -20, SYSDATETIME())),
-(N'KT-2026-0008', @IzmKonak,    @Dagitimda,   N'Selin Koç',        98.00, DATEADD(HOUR, -5,  SYSDATETIME())),
-(N'KT-2026-0009', @IzmKonak,    @Hazirlaniyor,N'Emre Yıldız',     132.50, DATEADD(HOUR, -2,  SYSDATETIME())),
-(N'KT-2026-0010', @IzmBornova,  @Teslim,      N'Gizem Öztürk',     77.90, DATEADD(HOUR, -30, SYSDATETIME())),
-(N'KT-2026-0011', @BurNilufer,  @Subede,      N'Ahmet Kara',      160.00, DATEADD(HOUR, -8,  SYSDATETIME())),
-(N'KT-2026-0012', @AntMuratpasa,@Yolda,       N'Merve Aslan',     245.00, DATEADD(HOUR, -15, SYSDATETIME()));
+/* v2.0: Desi ve Oncelik bilgileri seed verilerine eklendi */
+INSERT INTO dbo.Kargolar (TakipNo, SubeId, DurumId, AliciAd, Ucret, Desi, Oncelik, GuncellemeTarihi) VALUES
+(N'KT-2026-0001', @IstMerkez,   @Teslim,      N'Ayşe Yılmaz',     145.00, 2.50, N'Standart',    DATEADD(HOUR, -48, SYSDATETIME())),
+(N'KT-2026-0002', @IstMerkez,   @Yolda,       N'Mehmet Demir',     89.50, 1.20, N'Ekspres',      DATEADD(HOUR, -12, SYSDATETIME())),
+(N'KT-2026-0003', @IstKadikoy,  @Dagitimda,   N'Elif Kaya',       120.00, 3.00, N'Kırılabilir',  DATEADD(HOUR, -3,  SYSDATETIME())),
+(N'KT-2026-0004', @IstKadikoy,  @Hazirlaniyor,N'Can Arslan',       65.00, 0.80, N'Standart',    DATEADD(HOUR, -1,  SYSDATETIME())),
+(N'KT-2026-0005', @AnkCankaya,  @Subede,      N'Zeynep Çelik',    210.75, 4.25, N'Ekspres',      DATEADD(HOUR, -6,  SYSDATETIME())),
+(N'KT-2026-0006', @AnkCankaya,  @Teslim,      N'Burak Şahin',      55.00, 1.00, N'Standart',    DATEADD(HOUR, -72, SYSDATETIME())),
+(N'KT-2026-0007', @AnkKecioren, @Yolda,       N'Deniz Aydın',     175.25, 2.75, N'Kırılabilir',  DATEADD(HOUR, -20, SYSDATETIME())),
+(N'KT-2026-0008', @IzmKonak,    @Dagitimda,   N'Selin Koç',        98.00, 1.50, N'Standart',    DATEADD(HOUR, -5,  SYSDATETIME())),
+(N'KT-2026-0009', @IzmKonak,    @Hazirlaniyor,N'Emre Yıldız',     132.50, 2.00, N'Ekspres',      DATEADD(HOUR, -2,  SYSDATETIME())),
+(N'KT-2026-0010', @IzmBornova,  @Teslim,      N'Gizem Öztürk',     77.90, 0.60, N'Standart',    DATEADD(HOUR, -30, SYSDATETIME())),
+(N'KT-2026-0011', @BurNilufer,  @Subede,      N'Ahmet Kara',      160.00, 3.40, N'Ekspres',      DATEADD(HOUR, -8,  SYSDATETIME())),
+(N'KT-2026-0012', @AntMuratpasa,@Yolda,       N'Merve Aslan',     245.00, 5.00, N'Kırılabilir',  DATEADD(HOUR, -15, SYSDATETIME()));
 GO

@@ -36,10 +36,16 @@ END
 GO
 
 CREATE OR ALTER PROCEDURE dbo.sp_KargoListele
-    @Sehir NVARCHAR(50) = NULL
+    @Sehir   NVARCHAR(50)  = NULL,
+    @DurumId INT           = NULL,
+    @Arama   NVARCHAR(100) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
+    DECLARE @Like NVARCHAR(105) = NULL;
+    IF @Arama IS NOT NULL AND LTRIM(RTRIM(@Arama)) <> N''
+        SET @Like = N'%' + LTRIM(RTRIM(@Arama)) + N'%';
+
     SELECT
         k.KargoId,
         k.TakipNo,
@@ -50,11 +56,15 @@ BEGIN
         d.DurumAdi,
         k.AliciAd,
         k.Ucret,
+        k.Desi,
+        k.Oncelik,
         k.GuncellemeTarihi
     FROM dbo.Kargolar k
     INNER JOIN dbo.Subeler s ON s.SubeId = k.SubeId
     INNER JOIN dbo.KargoDurumlari d ON d.DurumId = k.DurumId
-    WHERE (@Sehir IS NULL OR @Sehir = N'' OR s.Sehir = @Sehir)
+    WHERE (@Sehir IS NULL OR @Sehir = N'' OR @Sehir = N'Tümü' OR s.Sehir = @Sehir)
+      AND (@DurumId IS NULL OR @DurumId = 0 OR k.DurumId = @DurumId)
+      AND (@Like IS NULL OR k.TakipNo LIKE @Like OR k.AliciAd LIKE @Like)
     ORDER BY k.GuncellemeTarihi DESC, k.KargoId DESC;
 END
 GO
@@ -64,15 +74,17 @@ CREATE OR ALTER PROCEDURE dbo.sp_KargoEkle
     @SubeId  INT,
     @DurumId INT,
     @AliciAd NVARCHAR(100),
-    @Ucret   DECIMAL(10,2)
+    @Ucret   DECIMAL(10,2),
+    @Desi    DECIMAL(6,2),
+    @Oncelik NVARCHAR(20)
 AS
 BEGIN
     SET NOCOUNT ON;
     BEGIN TRY
         BEGIN TRAN;
 
-        INSERT INTO dbo.Kargolar (TakipNo, SubeId, DurumId, AliciAd, Ucret, GuncellemeTarihi)
-        VALUES (@TakipNo, @SubeId, @DurumId, @AliciAd, @Ucret, SYSDATETIME());
+        INSERT INTO dbo.Kargolar (TakipNo, SubeId, DurumId, AliciAd, Ucret, Desi, Oncelik, GuncellemeTarihi)
+        VALUES (@TakipNo, @SubeId, @DurumId, @AliciAd, @Ucret, @Desi, @Oncelik, SYSDATETIME());
 
         COMMIT TRAN;
         SELECT CAST(SCOPE_IDENTITY() AS INT) AS YeniKargoId;
@@ -90,7 +102,9 @@ CREATE OR ALTER PROCEDURE dbo.sp_KargoGuncelle
     @SubeId  INT,
     @DurumId INT,
     @AliciAd NVARCHAR(100),
-    @Ucret   DECIMAL(10,2)
+    @Ucret   DECIMAL(10,2),
+    @Desi    DECIMAL(6,2),
+    @Oncelik NVARCHAR(20)
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -103,6 +117,8 @@ BEGIN
             DurumId = @DurumId,
             AliciAd = @AliciAd,
             Ucret = @Ucret,
+            Desi = @Desi,
+            Oncelik = @Oncelik,
             GuncellemeTarihi = SYSDATETIME()
         WHERE KargoId = @KargoId;
 
@@ -152,6 +168,8 @@ BEGIN
     SELECT
         (SELECT COUNT(*) FROM dbo.Subeler WHERE AktifMi = 1) AS AktifSubeSayisi,
         (SELECT COUNT(*) FROM dbo.KargoDurumlari) AS DurumSayisi,
+        (SELECT COUNT(*) FROM dbo.Kargolar) AS ToplamKargoSayisi,
+        (SELECT CAST(ISNULL(SUM(Ucret), 0) AS DECIMAL(18,2)) FROM dbo.Kargolar) AS ToplamCiro,
         (SELECT CAST(AVG(Ucret) AS DECIMAL(10,2)) FROM dbo.Kargolar) AS OrtalamaUcret,
         (SELECT MAX(GuncellemeTarihi) FROM dbo.Kargolar) AS SonGuncelleme;
 END
@@ -173,5 +191,22 @@ BEGIN
         LogTarihi
     FROM dbo.KargoLog
     ORDER BY LogTarihi DESC, LogId DESC;
+END
+GO
+
+/* v2.0: Yeni şehir özeti SP'si (view üzerinden) */
+CREATE OR ALTER PROCEDURE dbo.sp_SehirRaporu
+AS
+BEGIN
+    SET NOCOUNT ON;
+
+    SELECT
+        Sehir,
+        ToplamKargo,
+        TeslimEdilen,
+        ToplamCiro,
+        OrtalamaUcret
+    FROM dbo.vw_SehirOzetRaporu
+    ORDER BY ToplamCiro DESC, Sehir;
 END
 GO

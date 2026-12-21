@@ -3,7 +3,7 @@
 chcp 65001 > nul
 setlocal
 
-set SERVER=.\SQLEXPRESS
+set SERVER=localhost
 
 echo ===============================================
 echo   Kargo Takip DB Kurulumu
@@ -54,3 +54,4 @@ echo.
 echo [HATA] Kurulum sirasinda bir hata olustu. Mesajlari kontrol edin.
 pause
 exit /b 1
+
