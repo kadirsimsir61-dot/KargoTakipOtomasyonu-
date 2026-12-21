@@ -123,7 +123,33 @@ namespace KargoTakip
             grid.AlternatingRowsDefaultCellStyle.ForeColor = Yazi;
             grid.AlternatingRowsDefaultCellStyle.SelectionBackColor = Color.FromArgb(242, 140, 40);
             grid.AlternatingRowsDefaultCellStyle.SelectionForeColor = Color.FromArgb(20, 20, 20);
-            grid.RowTemplate.Height = 34;
+            grid.RowTemplate.Height = 32;
+            grid.ColumnHeadersHeight = 36;
+            grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
+        }
+
+        /* Grid sütunlarını orantılı genişlik ve okunabilir hizalama ile ayarlar. */
+        public static void KolonAyarla(DataGridViewColumn col, string baslik, float fillWeight, int minWidth, bool sagHizali = false)
+        {
+            if (col == null) return;
+
+            col.HeaderText = baslik;
+            col.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            col.FillWeight = fillWeight;
+            col.MinimumWidth = minWidth;
+
+            if (sagHizali)
+            {
+                col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+                col.DefaultCellStyle.Padding = new Padding(0, 0, 12, 0);
+                col.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleRight;
+                col.HeaderCell.Style.Padding = new Padding(0, 0, 12, 0);
+            }
+            else
+            {
+                col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
+                col.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            }
         }
 
         public static void KartBoya(Panel panel)

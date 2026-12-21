@@ -176,29 +176,31 @@ namespace KargoTakip
             if (gridKargolar.Columns.Contains("SubeId")) gridKargolar.Columns["SubeId"].Visible = false;
             if (gridKargolar.Columns.Contains("DurumId")) gridKargolar.Columns["DurumId"].Visible = false;
 
-            if (gridKargolar.Columns.Contains("TakipNo")) gridKargolar.Columns["TakipNo"].HeaderText = "Takip No";
-            if (gridKargolar.Columns.Contains("Sehir")) gridKargolar.Columns["Sehir"].HeaderText = "Şehir";
-            if (gridKargolar.Columns.Contains("SubeAdi")) gridKargolar.Columns["SubeAdi"].HeaderText = "Şube";
-            if (gridKargolar.Columns.Contains("DurumAdi")) gridKargolar.Columns["DurumAdi"].HeaderText = "Durum";
-            if (gridKargolar.Columns.Contains("AliciAd")) gridKargolar.Columns["AliciAd"].HeaderText = "Alıcı";
-            if (gridKargolar.Columns.Contains("Ucret"))
-            {
-                gridKargolar.Columns["Ucret"].HeaderText = "Ücret (₺)";
-                gridKargolar.Columns["Ucret"].DefaultCellStyle.Format = "N2";
-                gridKargolar.Columns["Ucret"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            }
-            if (gridKargolar.Columns.Contains("Desi"))
-            {
-                gridKargolar.Columns["Desi"].HeaderText = "Desi";
-                gridKargolar.Columns["Desi"].DefaultCellStyle.Format = "N2";
-                gridKargolar.Columns["Desi"].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
-            }
-            if (gridKargolar.Columns.Contains("Oncelik")) gridKargolar.Columns["Oncelik"].HeaderText = "Öncelik";
-            if (gridKargolar.Columns.Contains("GuncellemeTarihi"))
-            {
-                gridKargolar.Columns["GuncellemeTarihi"].HeaderText = "Güncelleme Tarihi";
-                gridKargolar.Columns["GuncellemeTarihi"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
-            }
+            // Orantılı FillWeight değerleri: uzun metinler daha geniş alan alır.
+            Tema.KolonAyarla(Sutun("TakipNo"), "Takip No", 120, 110);
+            Tema.KolonAyarla(Sutun("Sehir"), "Şehir", 80, 80);
+            Tema.KolonAyarla(Sutun("SubeAdi"), "Şube", 120, 110);
+            Tema.KolonAyarla(Sutun("DurumAdi"), "Durum", 95, 90);
+            Tema.KolonAyarla(Sutun("AliciAd"), "Alıcı", 130, 120);
+
+            var ucret = Sutun("Ucret");
+            Tema.KolonAyarla(ucret, "Ücret (₺)", 95, 95, true);
+            if (ucret != null) ucret.DefaultCellStyle.Format = "N2";
+
+            var desi = Sutun("Desi");
+            Tema.KolonAyarla(desi, "Desi", 65, 70, true);
+            if (desi != null) desi.DefaultCellStyle.Format = "N2";
+
+            Tema.KolonAyarla(Sutun("Oncelik"), "Öncelik", 90, 90);
+
+            var tarih = Sutun("GuncellemeTarihi");
+            Tema.KolonAyarla(tarih, "Güncelleme Tarihi", 135, 125);
+            if (tarih != null) tarih.DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
+        }
+
+        private DataGridViewColumn Sutun(string ad)
+        {
+            return gridKargolar.Columns.Contains(ad) ? gridKargolar.Columns[ad] : null;
         }
 
         private void GridKargolar_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
@@ -237,7 +239,7 @@ namespace KargoTakip
             else lblKpiUcretDeger.Text = "-";
 
             if (r["SonGuncelleme"] != DBNull.Value)
-                lblKpiGuncellemeDeger.Text = Convert.ToDateTime(r["SonGuncelleme"]).ToString("dd.MM.yyyy HH:mm");
+                lblKpiGuncellemeDeger.Text = Convert.ToDateTime(r["SonGuncelleme"]).ToString("dd.MM.yyyy\nsaat HH:mm");
             else
                 lblKpiGuncellemeDeger.Text = "-";
         }
@@ -273,18 +275,24 @@ namespace KargoTakip
 
         private void LogGridKolonDuzenle()
         {
-            if (gridKargolar.Columns.Contains("LogId")) gridKargolar.Columns["LogId"].HeaderText = "Log ID";
-            if (gridKargolar.Columns.Contains("KargoId")) gridKargolar.Columns["KargoId"].HeaderText = "Kargo ID";
-            if (gridKargolar.Columns.Contains("EskiUcret")) gridKargolar.Columns["EskiUcret"].HeaderText = "Eski Ücret";
-            if (gridKargolar.Columns.Contains("YeniUcret")) gridKargolar.Columns["YeniUcret"].HeaderText = "Yeni Ücret";
-            if (gridKargolar.Columns.Contains("EskiDurum")) gridKargolar.Columns["EskiDurum"].HeaderText = "Eski Durum";
-            if (gridKargolar.Columns.Contains("YeniDurum")) gridKargolar.Columns["YeniDurum"].HeaderText = "Yeni Durum";
-            if (gridKargolar.Columns.Contains("Islem")) gridKargolar.Columns["Islem"].HeaderText = "İşlem";
-            if (gridKargolar.Columns.Contains("LogTarihi"))
-            {
-                gridKargolar.Columns["LogTarihi"].HeaderText = "Log Tarihi";
-                gridKargolar.Columns["LogTarihi"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm:ss";
-            }
+            Tema.KolonAyarla(Sutun("LogId"), "Log ID", 70, 70, true);
+            Tema.KolonAyarla(Sutun("KargoId"), "Kargo ID", 80, 80, true);
+
+            var eskiUcret = Sutun("EskiUcret");
+            Tema.KolonAyarla(eskiUcret, "Eski Ücret", 100, 100, true);
+            if (eskiUcret != null) eskiUcret.DefaultCellStyle.Format = "N2";
+
+            var yeniUcret = Sutun("YeniUcret");
+            Tema.KolonAyarla(yeniUcret, "Yeni Ücret", 100, 100, true);
+            if (yeniUcret != null) yeniUcret.DefaultCellStyle.Format = "N2";
+
+            Tema.KolonAyarla(Sutun("EskiDurum"), "Eski Durum", 110, 100);
+            Tema.KolonAyarla(Sutun("YeniDurum"), "Yeni Durum", 110, 100);
+            Tema.KolonAyarla(Sutun("Islem"), "İşlem", 100, 90);
+
+            var tarih = Sutun("LogTarihi");
+            Tema.KolonAyarla(tarih, "Log Tarihi", 150, 140);
+            if (tarih != null) tarih.DefaultCellStyle.Format = "dd.MM.yyyy HH:mm:ss";
         }
 
         private void KargoEkraniniGoster()
@@ -321,19 +329,23 @@ namespace KargoTakip
 
         private void SehirRaporuKolonDuzenle()
         {
-            if (gridKargolar.Columns.Contains("Sehir")) gridKargolar.Columns["Sehir"].HeaderText = "Şehir";
-            if (gridKargolar.Columns.Contains("ToplamKargo")) gridKargolar.Columns["ToplamKargo"].HeaderText = "Toplam Kargo";
-            if (gridKargolar.Columns.Contains("TeslimEdilen")) gridKargolar.Columns["TeslimEdilen"].HeaderText = "Teslim Edilen";
-            if (gridKargolar.Columns.Contains("ToplamCiro"))
-            {
-                gridKargolar.Columns["ToplamCiro"].HeaderText = "Toplam Ciro (₺)";
-                gridKargolar.Columns["ToplamCiro"].DefaultCellStyle.Format = "N2";
-            }
-            if (gridKargolar.Columns.Contains("OrtalamaUcret"))
-            {
-                gridKargolar.Columns["OrtalamaUcret"].HeaderText = "Ortalama Ücret (₺)";
-                gridKargolar.Columns["OrtalamaUcret"].DefaultCellStyle.Format = "N2";
-            }
+            Tema.KolonAyarla(Sutun("Sehir"), "Şehir", 130, 120);
+
+            var toplamKargo = Sutun("ToplamKargo");
+            Tema.KolonAyarla(toplamKargo, "Toplam Kargo", 100, 100, true);
+            if (toplamKargo != null) toplamKargo.DefaultCellStyle.Format = "N0";
+
+            var teslimEdilen = Sutun("TeslimEdilen");
+            Tema.KolonAyarla(teslimEdilen, "Teslim Edilen", 100, 100, true);
+            if (teslimEdilen != null) teslimEdilen.DefaultCellStyle.Format = "N0";
+
+            var toplamCiro = Sutun("ToplamCiro");
+            Tema.KolonAyarla(toplamCiro, "Toplam Ciro (₺)", 130, 120, true);
+            if (toplamCiro != null) toplamCiro.DefaultCellStyle.Format = "N2";
+
+            var ortalamaUcret = Sutun("OrtalamaUcret");
+            Tema.KolonAyarla(ortalamaUcret, "Ortalama Ücret (₺)", 140, 130, true);
+            if (ortalamaUcret != null) ortalamaUcret.DefaultCellStyle.Format = "N2";
         }
 
         private void CmbSehir_SelectedIndexChanged(object sender, EventArgs e)

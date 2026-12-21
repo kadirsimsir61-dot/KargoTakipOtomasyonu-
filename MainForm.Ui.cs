@@ -96,7 +96,7 @@ namespace KargoTakip
             pnlRoot = new Panel { Dock = DockStyle.Fill, BackColor = Tema.ArkaPlan };
             this.Controls.Add(pnlRoot);
 
-            // Sidebar
+            // Sol menü
             pnlSidebar = new Panel { Dock = DockStyle.Left, Width = 220, BackColor = Tema.Panel };
             pnlRoot.Controls.Add(pnlSidebar);
 
@@ -105,15 +105,22 @@ namespace KargoTakip
                 Text = "KARGO TAKİP",
                 Font = new Font("Segoe UI", 16F, FontStyle.Bold),
                 ForeColor = Tema.Vurgu,
-                AutoSize = false, Height = 40, Dock = DockStyle.Top,
-                TextAlign = ContentAlignment.BottomLeft, Padding = new Padding(16, 0, 0, 0)
+                AutoSize = false,
+                Height = 40,
+                Dock = DockStyle.Top,
+                TextAlign = ContentAlignment.BottomLeft,
+                Padding = new Padding(16, 0, 0, 0)
             };
             lblLogoAlt = new Label
             {
                 Text = "Teslimat Otomasyonu v2.0",
-                Font = Tema.KucukFont, ForeColor = Tema.YaziSoluk,
-                AutoSize = false, Height = 30, Dock = DockStyle.Top,
-                TextAlign = ContentAlignment.TopLeft, Padding = new Padding(18, 0, 0, 0)
+                Font = Tema.KucukFont,
+                ForeColor = Tema.YaziSoluk,
+                AutoSize = false,
+                Height = 30,
+                Dock = DockStyle.Top,
+                TextAlign = ContentAlignment.TopLeft,
+                Padding = new Padding(18, 0, 0, 0)
             };
 
             var pnlMenu = new Panel { Dock = DockStyle.Top, Height = 280, Padding = new Padding(10, 20, 10, 10) };
@@ -137,9 +144,12 @@ namespace KargoTakip
             lblSidebarAlt = new Label
             {
                 Text = "MSSQL + C# WinForms\n.NET Framework 4.8\n\n© KargoTakipDB v2.0",
-                Font = Tema.KucukFont, ForeColor = Tema.YaziSoluk,
-                Dock = DockStyle.Bottom, Height = 90,
-                TextAlign = ContentAlignment.BottomLeft, Padding = new Padding(18, 0, 0, 16)
+                Font = Tema.KucukFont,
+                ForeColor = Tema.YaziSoluk,
+                Dock = DockStyle.Bottom,
+                Height = 90,
+                TextAlign = ContentAlignment.BottomLeft,
+                Padding = new Padding(18, 0, 0, 16)
             };
 
             pnlSidebar.Controls.Add(lblSidebarAlt);
@@ -148,113 +158,216 @@ namespace KargoTakip
             pnlSidebar.Controls.Add(lblLogoAlt);
             pnlSidebar.Controls.Add(lblLogo);
 
-            // Content
+            // İçerik
             pnlContent = new Panel { Dock = DockStyle.Fill, Padding = new Padding(16), BackColor = Tema.ArkaPlan };
             pnlRoot.Controls.Add(pnlContent);
             pnlContent.BringToFront();
 
-            // Header
-            pnlHeader = new Panel { Dock = DockStyle.Top, Height = 70, BackColor = Tema.ArkaPlan };
-            lblBaslik = new Label { Text = "Kargo ve Teslimat Takip v2.0", Font = Tema.BaslikFont, ForeColor = Tema.Yazi, AutoSize = true, Location = new Point(0, 5) };
-            lblAltBaslik = new Label { Text = "Şehir raporu, canlı filtre, Desi/Öncelik ve CSV dışa aktarma ile tek ekran operasyon", Font = Tema.NormalFont, ForeColor = Tema.YaziSoluk, AutoSize = true, Location = new Point(2, 40) };
-            lblDurum = new Label { Text = "Hazır.", Font = new Font("Segoe UI", 9F, FontStyle.Italic), ForeColor = Tema.Basarili, AutoSize = false, Height = 24, Dock = DockStyle.Bottom, TextAlign = ContentAlignment.MiddleRight, Padding = new Padding(0, 0, 4, 0) };
-            pnlHeader.Controls.Add(lblDurum);
-            pnlHeader.Controls.Add(lblAltBaslik);
-            pnlHeader.Controls.Add(lblBaslik);
+            // 1) Başlık: 3 satır (başlık / açıklama / durum) => çakışma yok
+            pnlHeader = new Panel { Dock = DockStyle.Top, Height = 85, BackColor = Tema.ArkaPlan };
+            var headerTable = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 3,
+                BackColor = Color.Transparent,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
+            headerTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+            headerTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+            headerTable.RowStyles.Add(new RowStyle(SizeType.Absolute, 25F));
 
-            // KPI bar - 6 kart
+            lblBaslik = new Label
+            {
+                Text = "Kargo ve Teslimat Takip v2.0",
+                Font = Tema.BaslikFont,
+                ForeColor = Tema.Yazi,
+                AutoSize = false,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                BackColor = Color.Transparent
+            };
+            lblAltBaslik = new Label
+            {
+                Text = "Şehir raporu, canlı filtre, Desi/Öncelik ve CSV dışa aktarma ile tek ekran operasyon",
+                Font = Tema.NormalFont,
+                ForeColor = Tema.YaziSoluk,
+                AutoSize = false,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                BackColor = Color.Transparent
+            };
+            lblDurum = new Label
+            {
+                Text = "Hazır.",
+                Font = new Font("Segoe UI", 8.5F, FontStyle.Italic),
+                ForeColor = Tema.Basarili,
+                AutoSize = false,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleRight,
+                Padding = new Padding(0, 0, 4, 0),
+                BackColor = Color.Transparent
+            };
+            headerTable.Controls.Add(lblBaslik, 0, 0);
+            headerTable.Controls.Add(lblAltBaslik, 0, 1);
+            headerTable.Controls.Add(lblDurum, 0, 2);
+            pnlHeader.Controls.Add(headerTable);
+
+            // 2) KPI kartları: 6 kart, dinamik genişlik ve küçültülmüş değer fontları
             pnlKpiBar = new Panel { Dock = DockStyle.Top, Height = 100, Padding = new Padding(0, 6, 0, 6) };
-            var kpiTable = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 6, RowCount = 1 };
+            var kpiTable = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 6,
+                RowCount = 1,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty
+            };
             for (int i = 0; i < 6; i++)
                 kpiTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F / 6));
+            kpiTable.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
 
             pnlKpiSube = KpiKartOlustur("Aktif Şube Sayısı", out lblKpiSubeBaslik, out lblKpiSubeDeger);
             pnlKpiDurum = KpiKartOlustur("Durum Sayısı", out lblKpiDurumBaslik, out lblKpiDurumDeger);
-            pnlKpiToplam = KpiKartOlustur("Toplam Kargo Sayısı", out lblKpiToplamBaslik, out lblKpiToplamDeger);
-            pnlKpiCiro = KpiKartOlustur("Toplam Ciro", out lblKpiCiroBaslik, out lblKpiCiroDeger);
-            pnlKpiUcret = KpiKartOlustur("Ortalama Ücret", out lblKpiUcretBaslik, out lblKpiUcretDeger);
-            pnlKpiGuncelleme = KpiKartOlustur("Son Güncelleme", out lblKpiGuncellemeBaslik, out lblKpiGuncellemeDeger);
+            pnlKpiToplam = KpiKartOlustur("Toplam Kargo Sayısı", out lblKpiToplamBaslik, out lblKpiToplamDeger, 16F);
+            pnlKpiCiro = KpiKartOlustur("Toplam Ciro", out lblKpiCiroBaslik, out lblKpiCiroDeger, 15F);
+            pnlKpiUcret = KpiKartOlustur("Ortalama Ücret", out lblKpiUcretBaslik, out lblKpiUcretDeger, 16F);
+            pnlKpiGuncelleme = KpiKartOlustur("Son Güncelleme", out lblKpiGuncellemeBaslik, out lblKpiGuncellemeDeger, 14F);
 
             int k = 0;
             foreach (var kart in new[] { pnlKpiSube, pnlKpiDurum, pnlKpiToplam, pnlKpiCiro, pnlKpiUcret, pnlKpiGuncelleme })
             {
                 kart.Dock = DockStyle.Fill;
-                kart.Margin = new Padding(k == 0 ? 0 : 6, 0, k == 5 ? 0 : 6, 0);
-                kpiTable.Controls.Add(kart, k++, 0);
+                kart.Margin = new Padding(k == 0 ? 0 : 5, 0, k == 5 ? 0 : 5, 0);
+                kpiTable.Controls.Add(kart, k, 0);
+                k++;
             }
             pnlKpiBar.Controls.Add(kpiTable);
 
-            // Form panel
-            pnlForm = new Panel { Dock = DockStyle.Top, Height = 160, BackColor = Tema.Panel, Padding = new Padding(14) };
+            // 3) Kargo işlemleri: 1. satır alanlar, 2. satır bilgi + butonlar (taşma yok)
+            pnlForm = new Panel { Dock = DockStyle.Top, Height = 175, BackColor = Tema.Panel, Padding = new Padding(14) };
             Tema.KartBoya(pnlForm);
-            lblFormBaslik = new Label { Text = "Kargo İşlemleri", Font = Tema.AltBaslikFont, ForeColor = Tema.Vurgu, AutoSize = true, Location = new Point(14, 8) };
+            lblFormBaslik = new Label { Text = "Kargo İşlemleri", Font = Tema.AltBaslikFont, ForeColor = Tema.Vurgu, AutoSize = true, Location = new Point(14, 6) };
             pnlForm.Controls.Add(lblFormBaslik);
 
-            int topLabel = 35, topInput = 56, x = 14, gap = 12;
+            int topLabel = 32;
+            int topInput = 54;
+            int x = 14;
+            int gap = 12;
 
-            lblSehir = MakeLabel("Şehir / Filtre", x, topLabel); cmbSehir = MakeCombo(x, topInput, 130);
+            lblSehir = MakeLabel("Şehir / Filtre", x, topLabel);
+            cmbSehir = MakeCombo(x, topInput, 130);
             x += 130 + gap;
-            lblSube = MakeLabel("Şube", x, topLabel); cmbSube = MakeCombo(x, topInput, 175);
+
+            lblSube = MakeLabel("Şube", x, topLabel);
+            cmbSube = MakeCombo(x, topInput, 175);
             x += 175 + gap;
-            lblDurumSec = MakeLabel("Durum", x, topLabel); cmbDurum = MakeCombo(x, topInput, 130);
+
+            lblDurumSec = MakeLabel("Durum", x, topLabel);
+            cmbDurum = MakeCombo(x, topInput, 130);
             x += 130 + gap;
-            lblAlici = MakeLabel("Alıcı Adı", x, topLabel); txtAlici = MakeTextBox(x, topInput, 160);
+
+            lblAlici = MakeLabel("Alıcı Adı", x, topLabel);
+            txtAlici = MakeTextBox(x, topInput, 160);
             x += 160 + gap;
-            lblUcret = MakeLabel("Ücret (₺)", x, topLabel); txtUcret = MakeTextBox(x, topInput, 95);
+
+            lblUcret = MakeLabel("Ücret (₺)", x, topLabel);
+            txtUcret = MakeTextBox(x, topInput, 95);
             x += 95 + gap;
-            lblDesi = MakeLabel("Desi", x, topLabel); txtDesi = MakeTextBox(x, topInput, 70); txtDesi.Text = "1,00";
+
+            lblDesi = MakeLabel("Desi", x, topLabel);
+            txtDesi = MakeTextBox(x, topInput, 70);
+            txtDesi.Text = "1,00";
             x += 70 + gap;
-            lblOncelik = MakeLabel("Öncelik", x, topLabel); cmbOncelik = MakeCombo(x, topInput, 120);
+
+            lblOncelik = MakeLabel("Öncelik", x, topLabel);
+            cmbOncelik = MakeCombo(x, topInput, 120);
             cmbOncelik.Items.AddRange(new object[] { "Standart", "Ekspres", "Kırılabilir" });
             cmbOncelik.SelectedIndex = 0;
-            x += 120 + gap;
 
-            btnEkle = MakeButton("Ekle", x, 54, 80, true);
-            btnGuncelle = MakeButton("Güncelle", x + 88, 54, 90, false);
-            btnSil = MakeButton("Sil", x + 186, 54, 70, false);
-            btnSil.BackColor = Color.FromArgb(120, 45, 45);
-            btnSil.FlatAppearance.MouseOverBackColor = Color.FromArgb(150, 55, 55);
-            btnTemizle = MakeButton("Temizle", x + 264, 54, 85, false);
-
-            lblSeciliBilgi = new Label { Text = "Seçili Kargo: yok", Font = Tema.KucukFont, ForeColor = Tema.YaziSoluk, AutoSize = true, Location = new Point(14, 126) };
-
-            foreach (var c in new Control[] { lblSehir, cmbSehir, lblSube, cmbSube, lblDurumSec, cmbDurum, lblAlici, txtAlici, lblUcret, txtUcret, lblDesi, txtDesi, lblOncelik, cmbOncelik, btnEkle, btnGuncelle, btnSil, btnTemizle, lblSeciliBilgi })
+            foreach (var c in new Control[] { lblSehir, cmbSehir, lblSube, cmbSube, lblDurumSec, cmbDurum, lblAlici, txtAlici, lblUcret, txtUcret, lblDesi, txtDesi, lblOncelik, cmbOncelik })
                 pnlForm.Controls.Add(c);
 
-            // Filtre bar
-            pnlFiltre = new Panel { Dock = DockStyle.Top, Height = 52, BackColor = Tema.Panel, Padding = new Padding(10) };
+            var pnlFormAlt = new Panel { Dock = DockStyle.Bottom, Height = 46, BackColor = Color.Transparent };
+
+            btnEkle = MakeButton("Ekle", 0, 0, 80, true);
+            btnGuncelle = MakeButton("Güncelle", 0, 0, 90, false);
+            btnSil = MakeButton("Sil", 0, 0, 70, false);
+            btnSil.BackColor = Color.FromArgb(120, 45, 45);
+            btnSil.FlatAppearance.MouseOverBackColor = Color.FromArgb(150, 55, 55);
+            btnTemizle = MakeButton("Temizle", 0, 0, 85, false);
+
+            var flpIslem = new FlowLayoutPanel
+            {
+                Dock = DockStyle.Right,
+                Width = 345,
+                Height = 42,
+                FlowDirection = FlowDirection.LeftToRight,
+                WrapContents = false,
+                Padding = new Padding(0, 3, 0, 0),
+                BackColor = Color.Transparent,
+                Margin = Padding.Empty
+            };
+            foreach (var b in new[] { btnEkle, btnGuncelle, btnSil, btnTemizle })
+            {
+                b.Margin = new Padding(0, 0, 4, 0);
+                flpIslem.Controls.Add(b);
+            }
+
+            lblSeciliBilgi = new Label
+            {
+                Text = "Seçili Kargo: yok",
+                Font = Tema.KucukFont,
+                ForeColor = Tema.YaziSoluk,
+                AutoSize = false,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                BackColor = Color.Transparent
+            };
+
+            pnlFormAlt.Controls.Add(flpIslem);
+            pnlFormAlt.Controls.Add(lblSeciliBilgi);
+            pnlForm.Controls.Add(pnlFormAlt);
+
+            // 4) Arama / filtre çubuğu: yüksekliği artırıldı, kontroller tam görünür
+            pnlFiltre = new Panel { Dock = DockStyle.Top, Height = 80, BackColor = Tema.Panel, Padding = new Padding(10) };
             Tema.KartBoya(pnlFiltre);
-            lblArama = MakeLabel("Takip No / Alıcı Adı", 14, 16);
-            txtArama = MakeTextBox(14, 34, 220);
-            btnAra = MakeButton("Ara", 242, 30, 70, false);
-            lblDurumFiltre = MakeLabel("Durum Filtresi", 326, 16);
-            cmbDurumFiltre = MakeCombo(326, 34, 150);
-            btnFiltreSifirla = MakeButton("Filtreleri Sıfırla", 486, 30, 125, false);
-            btnCsv = MakeButton("CSV Dışa Aktar", 619, 30, 120, true);
+            lblArama = MakeLabel("Takip No / Alıcı Adı", 14, 12);
+            txtArama = MakeTextBox(14, 38, 220);
+            btnAra = MakeButton("Ara", 242, 34, 70, false);
+            lblDurumFiltre = MakeLabel("Durum Filtresi", 326, 12);
+            cmbDurumFiltre = MakeCombo(326, 38, 150);
+            btnFiltreSifirla = MakeButton("Filtreleri Sıfırla", 486, 34, 125, false);
+            btnCsv = MakeButton("CSV Dışa Aktar", 619, 34, 120, true);
             foreach (var c in new Control[] { lblArama, txtArama, btnAra, lblDurumFiltre, cmbDurumFiltre, btnFiltreSifirla, btnCsv })
                 pnlFiltre.Controls.Add(c);
 
-            // Grid
+            // 5) Grid
             pnlGrid = new Panel { Dock = DockStyle.Fill, BackColor = Tema.Panel, Padding = new Padding(10) };
             Tema.KartBoya(pnlGrid);
-            lblGridBaslik = new Label { Text = "Kargo Listesi (Şube + Durum JOIN)", Font = Tema.AltBaslikFont, ForeColor = Tema.Vurgu, Dock = DockStyle.Top, Height = 30 };
+            lblGridBaslik = new Label { Text = "Kargo Listesi (Şube + Durum JOIN)", Font = Tema.AltBaslikFont, ForeColor = Tema.Vurgu, Dock = DockStyle.Top, Height = 30, TextAlign = ContentAlignment.MiddleLeft };
             gridKargolar = new DataGridView { Dock = DockStyle.Fill };
             Tema.GridAyarla(gridKargolar);
             pnlGrid.Controls.Add(gridKargolar);
             pnlGrid.Controls.Add(lblGridBaslik);
 
-            // Footer
+            // Alt bilgi / log şeridi
             pnlAlt = new Panel { Dock = DockStyle.Bottom, Height = 62, BackColor = Tema.Panel, Padding = new Padding(10) };
             Tema.KartBoya(pnlAlt);
             lblSpDurum = new Label
             {
                 Text = "SP: sp_KargoListele(@Sehir,@DurumId,@Arama), sp_SehirRaporu, sp_DashboardOzet, sp_LogOzeti  |  Trigger: trg_Kargolar_Kontrol (Ücret>0, Desi>0, Silme logu)  |  View: vw_SehirOzetRaporu",
-                Font = Tema.KucukFont, ForeColor = Tema.YaziSoluk, Dock = DockStyle.Top, Height = 22
+                Font = Tema.KucukFont,
+                ForeColor = Tema.YaziSoluk,
+                Dock = DockStyle.Top,
+                Height = 22
             };
             lblLogSerit = new Label { Text = "Son log: -", Font = new Font("Segoe UI", 9F), ForeColor = Tema.Yazi, Dock = DockStyle.Fill };
             pnlAlt.Controls.Add(lblLogSerit);
             pnlAlt.Controls.Add(lblSpDurum);
 
+            // Dock sırası: en üstten başlayıp aşağı doğru, grid en sonda Fill kalır.
             pnlContent.Controls.Add(pnlGrid);
             pnlContent.Controls.Add(Spacer(8));
             pnlContent.Controls.Add(pnlAlt);
@@ -273,7 +386,15 @@ namespace KargoTakip
 
         private Label MakeLabel(string text, int x, int y)
         {
-            return new Label { Text = text, ForeColor = Tema.YaziSoluk, Font = Tema.KucukFont, AutoSize = true, Location = new Point(x, y), BackColor = Color.Transparent };
+            return new Label
+            {
+                Text = text,
+                ForeColor = Tema.YaziSoluk,
+                Font = Tema.KucukFont,
+                AutoSize = true,
+                Location = new Point(x, y),
+                BackColor = Color.Transparent
+            };
         }
 
         private ComboBox MakeCombo(int x, int y, int width)
@@ -297,16 +418,50 @@ namespace KargoTakip
             return b;
         }
 
-        private Panel KpiKartOlustur(string baslik, out Label lblBaslik, out Label lblDeger)
+        private Panel KpiKartOlustur(string baslik, out Label lblBaslik, out Label lblDeger, float degerFontBoyutu = 16F)
         {
-            var panel = new Panel { BackColor = Tema.Kart, Padding = new Padding(10) };
+            var panel = new Panel { BackColor = Tema.Kart, Padding = new Padding(8, 6, 8, 6) };
             Tema.KartBoya(panel);
-            panel.Controls.Add(new Panel { Dock = DockStyle.Left, Width = 4, BackColor = Tema.Vurgu });
 
-            lblBaslik = new Label { Text = baslik, Font = Tema.KpiBaslikFont, ForeColor = Tema.YaziSoluk, AutoSize = false, Location = new Point(14, 8), Size = new Size(210, 20), BackColor = Color.Transparent };
-            lblDeger = new Label { Text = "-", Font = Tema.KpiDegerFont, ForeColor = Tema.Yazi, AutoSize = false, Location = new Point(14, 32), Size = new Size(210, 40), BackColor = Color.Transparent };
-            panel.Controls.Add(lblDeger);
-            panel.Controls.Add(lblBaslik);
+            var accent = new Panel { Dock = DockStyle.Left, Width = 4, BackColor = Tema.Vurgu };
+            panel.Controls.Add(accent);
+
+            var icerik = new TableLayoutPanel
+            {
+                Dock = DockStyle.Fill,
+                ColumnCount = 1,
+                RowCount = 2,
+                Margin = Padding.Empty,
+                Padding = Padding.Empty,
+                BackColor = Color.Transparent
+            };
+            icerik.RowStyles.Add(new RowStyle(SizeType.Absolute, 22F));
+            icerik.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+
+            lblBaslik = new Label
+            {
+                Text = baslik,
+                Font = Tema.KpiBaslikFont,
+                ForeColor = Tema.YaziSoluk,
+                AutoSize = false,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                BackColor = Color.Transparent
+            };
+            lblDeger = new Label
+            {
+                Text = "-",
+                Font = new Font("Segoe UI", degerFontBoyutu, FontStyle.Bold),
+                ForeColor = Tema.Yazi,
+                AutoSize = false,
+                Dock = DockStyle.Fill,
+                TextAlign = ContentAlignment.MiddleLeft,
+                BackColor = Color.Transparent
+            };
+
+            icerik.Controls.Add(lblBaslik, 0, 0);
+            icerik.Controls.Add(lblDeger, 0, 1);
+            panel.Controls.Add(icerik);
             return panel;
         }
     }
